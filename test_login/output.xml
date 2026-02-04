@@ -1,0 +1,1023 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.11.6 on win32)" generated="2026-01-31T00:37:36.751787" rpa="false" schemaversion="5">
+<suite id="s1" name="Login" source="C:\Users\chang\Downloads\test\test_login\login.robot">
+<test id="s1-t1" name="TC_AUTH_09 - Đăng nhập thành công (User thường)" line="120">
+<kw name="Open Browser To Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:37:37.106253" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000/login'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-31T00:37:37.105254" elapsed="4.258510"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.363764" elapsed="0.087828"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.452597" elapsed="0.016692"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${PASS_INPUT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.469289" elapsed="0.013128"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${LOGIN_BTN}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.483420" elapsed="0.024672"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:37:37.104253" elapsed="4.403839"/>
+</kw>
+<kw name="Input Credentials">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.509311" elapsed="0.048184"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASS_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.557495" elapsed="0.028215"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:37:41.588754" level="INFO">Typing text 'demo@gmail.com' into text field 'xpath://input[@name="email" or @type="email" or contains(@placeholder,"Email")]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.587235" elapsed="0.140067"/>
+</kw>
+<arg>'${email}' != '${EMPTY}'</arg>
+<arg>Input Text</arg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.586212" elapsed="0.141090"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:37:41.730828" level="INFO">Typing password into text field 'xpath://input[@name="password" or @type="password" or contains(@placeholder,"Pass")]'.</msg>
+<msg time="2026-01-31T00:37:41.773982" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASS_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.729821" elapsed="0.119845"/>
+</kw>
+<arg>'${password}' != '${EMPTY}'</arg>
+<arg>Input Password</arg>
+<arg>${PASS_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.727302" elapsed="0.123882"/>
+</kw>
+<arg>${USER_EMAIL}</arg>
+<arg>${USER_PASS}</arg>
+<status status="PASS" start="2026-01-31T00:37:41.509311" elapsed="0.341873"/>
+</kw>
+<kw name="Submit Login">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:37:41.852197" level="INFO">Clicking element 'xpath://button[@type="submit" or normalize-space(.)="Login" or normalize-space(.)="Sign in"]'.</msg>
+<arg>${LOGIN_BTN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.852197" elapsed="0.118069"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:37:41.851184" elapsed="0.119082"/>
+</kw>
+<kw name="Verify Toast Or Alert Contains">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${expected}</arg>
+<arg>5s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.971269" elapsed="0.951126"/>
+</kw>
+<msg time="2026-01-31T00:37:42.922395" level="INFO">${st} = PASS</msg>
+<msg time="2026-01-31T00:37:42.922395" level="INFO">${_} = None</msg>
+<var>${st}</var>
+<var>${_}</var>
+<arg>Wait Until Page Contains</arg>
+<arg>${expected}</arg>
+<arg>5s</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-01-31T00:37:41.971269" elapsed="0.951126"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Return From Keyword" owner="BuiltIn">
+<msg time="2026-01-31T00:37:42.926321" level="INFO">Returning from the enclosing user keyword.</msg>
+<doc>Returns from the enclosing user keyword.</doc>
+<status status="PASS" start="2026-01-31T00:37:42.925033" elapsed="0.001288"/>
+</kw>
+<arg>'${st}' == 'PASS'</arg>
+<arg>Return From Keyword</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:37:42.922395" elapsed="0.003926"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${TOAST_OR_ALERT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-01-31T00:37:42.926321" elapsed="0.001004"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${msg}</var>
+<arg>${TOAST_OR_ALERT}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-31T00:37:42.927325" elapsed="0.000000"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-01-31T00:37:42.927325" elapsed="0.000000"/>
+</kw>
+<arg>Login successful</arg>
+<status status="PASS" start="2026-01-31T00:37:41.970266" elapsed="0.957059"/>
+</kw>
+<kw name="Verify Login Success User">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Location Should Not Contain">
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:37:42.935505" level="INFO">${url} = http://localhost:3000/</msg>
+<var>${url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2026-01-31T00:37:42.929503" elapsed="0.006002"/>
+</kw>
+<kw name="Should Not Contain" owner="BuiltIn">
+<arg>${url}</arg>
+<arg>${text}</arg>
+<doc>Fails if ``container`` contains ``item`` one or more times.</doc>
+<status status="PASS" start="2026-01-31T00:37:42.935505" elapsed="0.001501"/>
+</kw>
+<arg>/login</arg>
+<status status="PASS" start="2026-01-31T00:37:42.929503" elapsed="0.007503"/>
+</kw>
+<arg>10x</arg>
+<arg>1s</arg>
+<arg>Location Should Not Contain</arg>
+<arg>/login</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-01-31T00:37:42.928325" elapsed="0.008681"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${DASHBOARD_MARKER}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:37:42.937006" elapsed="0.020415"/>
+</kw>
+<arg>Wait Until Page Contains Element</arg>
+<arg>${DASHBOARD_MARKER}</arg>
+<arg>10s</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-01-31T00:37:42.937006" elapsed="0.021051"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:37:53.406039" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-2.png"&gt;&lt;img src="selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-01-31T00:37:53.407382" level="FAIL">Element 'xpath://header//img[contains(@class,"avatar") or contains(@alt,"avatar") or contains(@src,"http")]' did not appear in 10 seconds.</msg>
+<arg>${HEADER_AVATAR}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="FAIL" start="2026-01-31T00:37:42.959571" elapsed="10.450452">Element 'xpath://header//img[contains(@class,"avatar") or contains(@alt,"avatar") or contains(@src,"http")]' did not appear in 10 seconds.</status>
+</kw>
+<arg>Wait Until Page Contains Element</arg>
+<arg>${HEADER_AVATAR}</arg>
+<arg>10s</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-01-31T00:37:42.958568" elapsed="10.451455"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:37:42.928325" elapsed="10.481698"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-01-31T00:37:53.411025" elapsed="2.166457"/>
+</kw>
+<tag>auth</tag>
+<tag>critical</tag>
+<tag>login</tag>
+<tag>positive</tag>
+<status status="PASS" start="2026-01-31T00:37:37.101244" elapsed="18.476941"/>
+</test>
+<test id="s1-t2" name="TC_AUTH_10 - Đăng nhập thất bại: Sai Email/Pass" line="127">
+<kw name="Open Browser To Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:37:55.579702" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000/login'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-31T00:37:55.579702" elapsed="4.416738"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-01-31T00:37:59.996440" elapsed="0.097172"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.093612" elapsed="0.012521"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${PASS_INPUT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.106133" elapsed="0.010012"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${LOGIN_BTN}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.116145" elapsed="0.013038"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:37:55.579702" elapsed="4.549481"/>
+</kw>
+<kw name="Input Credentials">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.130186" elapsed="0.042786"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASS_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.173972" elapsed="0.032285"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:00.209760" level="INFO">Typing text 'demo@gmail.com' into text field 'xpath://input[@name="email" or @type="email" or contains(@placeholder,"Email")]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.209760" elapsed="0.102943"/>
+</kw>
+<arg>'${email}' != '${EMPTY}'</arg>
+<arg>Input Text</arg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.207257" elapsed="0.105446"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:00.314703" level="INFO">Typing password into text field 'xpath://input[@name="password" or @type="password" or contains(@placeholder,"Pass")]'.</msg>
+<msg time="2026-01-31T00:38:00.338759" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASS_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.313703" elapsed="0.074981"/>
+</kw>
+<arg>'${password}' != '${EMPTY}'</arg>
+<arg>Input Password</arg>
+<arg>${PASS_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.312703" elapsed="0.075981"/>
+</kw>
+<arg>${USER_EMAIL}</arg>
+<arg>${WRONG_PASS}</arg>
+<status status="PASS" start="2026-01-31T00:38:00.129183" elapsed="0.259501"/>
+</kw>
+<kw name="Submit Login">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:00.391216" level="INFO">Clicking element 'xpath://button[@type="submit" or normalize-space(.)="Login" or normalize-space(.)="Sign in"]'.</msg>
+<arg>${LOGIN_BTN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.391216" elapsed="0.102583"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:00.389713" elapsed="0.104086"/>
+</kw>
+<kw name="Verify Toast Or Alert Contains">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${expected}</arg>
+<arg>5s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.501311" elapsed="0.224078"/>
+</kw>
+<msg time="2026-01-31T00:38:00.725389" level="INFO">${st} = PASS</msg>
+<msg time="2026-01-31T00:38:00.725389" level="INFO">${_} = None</msg>
+<var>${st}</var>
+<var>${_}</var>
+<arg>Wait Until Page Contains</arg>
+<arg>${expected}</arg>
+<arg>5s</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.499809" elapsed="0.225580"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Return From Keyword" owner="BuiltIn">
+<msg time="2026-01-31T00:38:00.727392" level="INFO">Returning from the enclosing user keyword.</msg>
+<doc>Returns from the enclosing user keyword.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.727392" elapsed="0.001007"/>
+</kw>
+<arg>'${st}' == 'PASS'</arg>
+<arg>Return From Keyword</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.726407" elapsed="0.001992"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${TOAST_OR_ALERT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:00.728399" elapsed="0.000000"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${msg}</var>
+<arg>${TOAST_OR_ALERT}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:00.728399" elapsed="0.000000"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:00.729759" elapsed="0.000000"/>
+</kw>
+<arg>Invalid Credentails</arg>
+<status status="PASS" start="2026-01-31T00:38:00.499809" elapsed="0.230964"/>
+</kw>
+<kw name="Verify Stayed On Login Page">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:00.736298" level="INFO">Current location contains '/login'.</msg>
+<arg>/login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.731760" elapsed="0.005542"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:00.730773" elapsed="0.006529"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-01-31T00:38:00.737302" elapsed="2.134032"/>
+</kw>
+<tag>auth</tag>
+<tag>high</tag>
+<tag>login</tag>
+<tag>negative</tag>
+<status status="PASS" start="2026-01-31T00:37:55.578693" elapsed="7.292641"/>
+</test>
+<test id="s1-t3" name="TC_AUTH_11 - Validate: Email sai định dạng" line="134">
+<kw name="Open Browser To Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:02.873748" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000/login'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-31T00:38:02.873748" elapsed="4.215017"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.088765" elapsed="0.087787"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.176552" elapsed="0.013137"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${PASS_INPUT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.190216" elapsed="0.009765"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${LOGIN_BTN}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.199981" elapsed="0.012617"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:02.873748" elapsed="4.338850"/>
+</kw>
+<kw name="Input Credentials">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.213599" elapsed="0.053723"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASS_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.267322" elapsed="0.035806"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:07.304126" level="INFO">Typing text 'demo123' into text field 'xpath://input[@name="email" or @type="email" or contains(@placeholder,"Email")]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.304126" elapsed="0.112801"/>
+</kw>
+<arg>'${email}' != '${EMPTY}'</arg>
+<arg>Input Text</arg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.303128" elapsed="0.113799"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:07.418429" level="INFO">Typing password into text field 'xpath://input[@name="password" or @type="password" or contains(@placeholder,"Pass")]'.</msg>
+<msg time="2026-01-31T00:38:07.459822" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASS_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.418429" elapsed="0.102212"/>
+</kw>
+<arg>'${password}' != '${EMPTY}'</arg>
+<arg>Input Password</arg>
+<arg>${PASS_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.416927" elapsed="0.103714"/>
+</kw>
+<arg>${INVALID_FORMAT_EMAIL}</arg>
+<arg>anypass123</arg>
+<status status="PASS" start="2026-01-31T00:38:07.212598" elapsed="0.308043"/>
+</kw>
+<kw name="Submit Login">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:07.522645" level="INFO">Clicking element 'xpath://button[@type="submit" or normalize-space(.)="Login" or normalize-space(.)="Sign in"]'.</msg>
+<arg>${LOGIN_BTN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.521641" elapsed="0.191576"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:07.521641" elapsed="0.191576"/>
+</kw>
+<kw name="Verify Stayed On Login Page">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:07.727734" level="INFO">Current location contains '/login'.</msg>
+<arg>/login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.714216" elapsed="0.013518"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:07.714216" elapsed="0.014519"/>
+</kw>
+<kw name="Verify Field Error Contains">
+<if>
+<branch type="IF" condition="'${field}' == 'email'">
+<if>
+<branch type="IF" condition="'valid email' in '${expected}'">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_ERROR}</arg>
+<arg>8s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.729238" elapsed="0.020185"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:07.802977" level="INFO">${msg} = Enter a valid email</msg>
+<var>${msg}</var>
+<arg>${EMAIL_ERROR}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.750422" elapsed="0.052555"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.803978" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:07.729238" elapsed="0.074740"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_REQUIRED}</arg>
+<arg>8s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:07.804978" elapsed="0.000000"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${msg}</var>
+<arg>${EMAIL_REQUIRED}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:07.805981" elapsed="0.000000"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:07.805981" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-01-31T00:38:07.803978" elapsed="0.003000"/>
+</branch>
+<status status="PASS" start="2026-01-31T00:38:07.729238" elapsed="0.077740"/>
+</if>
+<status status="PASS" start="2026-01-31T00:38:07.729238" elapsed="0.077740"/>
+</branch>
+<branch type="ELSE IF" condition="'${field}' == 'password'">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${PASS_REQUIRED}</arg>
+<arg>8s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:07.807629" elapsed="0.000000"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${msg}</var>
+<arg>${PASS_REQUIRED}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:07.807629" elapsed="0.000000"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:07.807629" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-01-31T00:38:07.806978" elapsed="0.000651"/>
+</branch>
+<branch type="ELSE">
+<kw name="Fail" owner="BuiltIn">
+<arg>Unsupported field key: ${field}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:07.808634" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-01-31T00:38:07.807629" elapsed="0.001005"/>
+</branch>
+<status status="PASS" start="2026-01-31T00:38:07.729238" elapsed="0.079396"/>
+</if>
+<arg>email</arg>
+<arg>Enter a valid email</arg>
+<status status="PASS" start="2026-01-31T00:38:07.729238" elapsed="0.079396"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-01-31T00:38:07.808634" elapsed="2.149311"/>
+</kw>
+<tag>auth</tag>
+<tag>login</tag>
+<tag>validation</tag>
+<status status="PASS" start="2026-01-31T00:38:02.872243" elapsed="7.085702"/>
+</test>
+<test id="s1-t4" name="TC_AUTH_12 - Không nhập email/pass" line="141">
+<kw name="Open Browser To Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:09.960450" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000/login'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-31T00:38:09.959448" elapsed="4.181332"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.141284" elapsed="0.091488"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.232772" elapsed="0.014306"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${PASS_INPUT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.247078" elapsed="0.011598"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${LOGIN_BTN}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.259243" elapsed="0.008003"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:09.959448" elapsed="4.309302"/>
+</kw>
+<kw name="Input Credentials">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.269753" elapsed="0.070731"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASS_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.340484" elapsed="0.038196"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${email}' != '${EMPTY}'</arg>
+<arg>Input Text</arg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.379183" elapsed="0.001002"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${password}' != '${EMPTY}'</arg>
+<arg>Input Password</arg>
+<arg>${PASS_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.380185" elapsed="0.003003"/>
+</kw>
+<arg>${EMPTY}</arg>
+<arg>${EMPTY}</arg>
+<status status="PASS" start="2026-01-31T00:38:14.268750" elapsed="0.114438"/>
+</kw>
+<kw name="Submit Login">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:14.385810" level="INFO">Clicking element 'xpath://button[@type="submit" or normalize-space(.)="Login" or normalize-space(.)="Sign in"]'.</msg>
+<arg>${LOGIN_BTN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.385810" elapsed="0.119250"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:14.384807" elapsed="0.121252"/>
+</kw>
+<kw name="Verify Stayed On Login Page">
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:14.511146" level="INFO">Current location contains '/login'.</msg>
+<arg>/login</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.507059" elapsed="0.004087"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:14.506059" elapsed="0.005087"/>
+</kw>
+<kw name="Verify Field Error Contains">
+<if>
+<branch type="IF" condition="'${field}' == 'email'">
+<if>
+<branch type="IF" condition="'valid email' in '${expected}'">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_ERROR}</arg>
+<arg>8s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.513146" elapsed="0.000000"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${msg}</var>
+<arg>${EMAIL_ERROR}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.513146" elapsed="0.001000"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.514146" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-01-31T00:38:14.513146" elapsed="0.001000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_REQUIRED}</arg>
+<arg>8s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.514146" elapsed="0.015975"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:14.559109" level="INFO">${msg} = Email is required</msg>
+<var>${msg}</var>
+<arg>${EMAIL_REQUIRED}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.530121" elapsed="0.029491"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.559612" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:14.514146" elapsed="0.046478"/>
+</branch>
+<status status="PASS" start="2026-01-31T00:38:14.513146" elapsed="0.047478"/>
+</if>
+<status status="PASS" start="2026-01-31T00:38:14.512146" elapsed="0.048478"/>
+</branch>
+<branch type="ELSE IF" condition="'${field}' == 'password'">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${PASS_REQUIRED}</arg>
+<arg>8s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.560624" elapsed="0.000000"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${msg}</var>
+<arg>${PASS_REQUIRED}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.560624" elapsed="0.000000"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.561632" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-01-31T00:38:14.560624" elapsed="0.001008"/>
+</branch>
+<branch type="ELSE">
+<kw name="Fail" owner="BuiltIn">
+<arg>Unsupported field key: ${field}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.562631" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-01-31T00:38:14.562631" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-01-31T00:38:14.512146" elapsed="0.050485"/>
+</if>
+<arg>email</arg>
+<arg>Email is required</arg>
+<status status="PASS" start="2026-01-31T00:38:14.512146" elapsed="0.050485"/>
+</kw>
+<kw name="Verify Field Error Contains">
+<if>
+<branch type="IF" condition="'${field}' == 'email'">
+<if>
+<branch type="IF" condition="'valid email' in '${expected}'">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_ERROR}</arg>
+<arg>8s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.565634" elapsed="0.000000"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${msg}</var>
+<arg>${EMAIL_ERROR}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.565634" elapsed="0.000000"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.566627" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-01-31T00:38:14.565634" elapsed="0.000993"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_REQUIRED}</arg>
+<arg>8s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.566627" elapsed="0.000000"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${msg}</var>
+<arg>${EMAIL_REQUIRED}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.567628" elapsed="0.000000"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.567628" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-01-31T00:38:14.566627" elapsed="0.001001"/>
+</branch>
+<status status="NOT RUN" start="2026-01-31T00:38:14.565634" elapsed="0.003002"/>
+</if>
+<status status="NOT RUN" start="2026-01-31T00:38:14.564634" elapsed="0.004002"/>
+</branch>
+<branch type="ELSE IF" condition="'${field}' == 'password'">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${PASS_REQUIRED}</arg>
+<arg>8s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.569143" elapsed="0.016901"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:14.609545" level="INFO">${msg} = Password is required</msg>
+<var>${msg}</var>
+<arg>${PASS_REQUIRED}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.586044" elapsed="0.023501"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.609545" elapsed="0.001012"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:14.568636" elapsed="0.041921"/>
+</branch>
+<branch type="ELSE">
+<kw name="Fail" owner="BuiltIn">
+<arg>Unsupported field key: ${field}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:14.611551" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-01-31T00:38:14.610557" elapsed="0.000994"/>
+</branch>
+<status status="PASS" start="2026-01-31T00:38:14.564634" elapsed="0.046917"/>
+</if>
+<arg>password</arg>
+<arg>Password is required</arg>
+<status status="PASS" start="2026-01-31T00:38:14.563627" elapsed="0.047924"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-01-31T00:38:14.612544" elapsed="2.108418"/>
+</kw>
+<tag>auth</tag>
+<tag>high</tag>
+<tag>login</tag>
+<tag>negative</tag>
+<status status="PASS" start="2026-01-31T00:38:09.959448" elapsed="6.761514"/>
+</test>
+<test id="s1-t5" name="TC_AUTH_13 - Đăng nhập quyền Admin" line="149">
+<kw name="Open Browser To Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:16.723007" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000/login'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-31T00:38:16.723007" elapsed="4.208720"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-01-31T00:38:20.931727" elapsed="0.094518"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.027247" elapsed="0.016046"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${PASS_INPUT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.043293" elapsed="0.011579"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${LOGIN_BTN}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.055871" elapsed="0.011873"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:16.723007" elapsed="4.344737"/>
+</kw>
+<kw name="Input Credentials">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.068744" elapsed="0.043583"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASS_INPUT}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.113325" elapsed="0.032152"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:21.149078" level="INFO">Typing text 'tranglt22406c@st.uel.edu.vn' into text field 'xpath://input[@name="email" or @type="email" or contains(@placeholder,"Email")]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.149078" elapsed="0.146533"/>
+</kw>
+<arg>'${email}' != '${EMPTY}'</arg>
+<arg>Input Text</arg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${email}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.146477" elapsed="0.149134"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:21.298698" level="INFO">Typing password into text field 'xpath://input[@name="password" or @type="password" or contains(@placeholder,"Pass")]'.</msg>
+<msg time="2026-01-31T00:38:21.338661" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASS_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.297171" elapsed="0.130510"/>
+</kw>
+<arg>'${password}' != '${EMPTY}'</arg>
+<arg>Input Password</arg>
+<arg>${PASS_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.295611" elapsed="0.132070"/>
+</kw>
+<arg>${ADMIN_EMAIL}</arg>
+<arg>${ADMIN_PASS}</arg>
+<status status="PASS" start="2026-01-31T00:38:21.068744" elapsed="0.358937"/>
+</kw>
+<kw name="Submit Login">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:21.429189" level="INFO">Clicking element 'xpath://button[@type="submit" or normalize-space(.)="Login" or normalize-space(.)="Sign in"]'.</msg>
+<arg>${LOGIN_BTN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.429189" elapsed="0.137839"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:21.428667" elapsed="0.138361"/>
+</kw>
+<kw name="Verify Toast Or Alert Contains">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${expected}</arg>
+<arg>5s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.569534" elapsed="0.849237"/>
+</kw>
+<msg time="2026-01-31T00:38:22.418771" level="INFO">${st} = PASS</msg>
+<msg time="2026-01-31T00:38:22.418771" level="INFO">${_} = None</msg>
+<var>${st}</var>
+<var>${_}</var>
+<arg>Wait Until Page Contains</arg>
+<arg>${expected}</arg>
+<arg>5s</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-01-31T00:38:21.569534" elapsed="0.849237"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Return From Keyword" owner="BuiltIn">
+<msg time="2026-01-31T00:38:22.420777" level="INFO">Returning from the enclosing user keyword.</msg>
+<doc>Returns from the enclosing user keyword.</doc>
+<status status="PASS" start="2026-01-31T00:38:22.420777" elapsed="0.000000"/>
+</kw>
+<arg>'${st}' == 'PASS'</arg>
+<arg>Return From Keyword</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-01-31T00:38:22.419776" elapsed="0.001001"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${TOAST_OR_ALERT}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:22.420777" elapsed="0.000000"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<var>${msg}</var>
+<arg>${TOAST_OR_ALERT}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:22.420777" elapsed="0.000000"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${msg}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-01-31T00:38:22.421878" elapsed="0.000000"/>
+</kw>
+<arg>Login successful</arg>
+<status status="PASS" start="2026-01-31T00:38:21.568531" elapsed="0.853347"/>
+</kw>
+<kw name="Verify Login Success Admin">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Location Should Not Contain">
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2026-01-31T00:38:22.429404" level="INFO">${url} = http://localhost:3000/admin/dashboard</msg>
+<var>${url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2026-01-31T00:38:22.422881" elapsed="0.006523"/>
+</kw>
+<kw name="Should Not Contain" owner="BuiltIn">
+<arg>${url}</arg>
+<arg>${text}</arg>
+<doc>Fails if ``container`` contains ``item`` one or more times.</doc>
+<status status="PASS" start="2026-01-31T00:38:22.429404" elapsed="0.000000"/>
+</kw>
+<arg>/login</arg>
+<status status="PASS" start="2026-01-31T00:38:22.422881" elapsed="0.006523"/>
+</kw>
+<arg>10x</arg>
+<arg>1s</arg>
+<arg>Location Should Not Contain</arg>
+<arg>/login</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-01-31T00:38:22.421878" elapsed="0.008527"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${ADMIN_MENU}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-01-31T00:38:22.430405" elapsed="0.018464"/>
+</kw>
+<status status="PASS" start="2026-01-31T00:38:22.421878" elapsed="0.026991"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-01-31T00:38:22.448869" elapsed="2.118266"/>
+</kw>
+<tag>admin</tag>
+<tag>auth</tag>
+<tag>critical</tag>
+<tag>login</tag>
+<status status="PASS" start="2026-01-31T00:38:16.721978" elapsed="7.845157"/>
+</test>
+<status status="PASS" start="2026-01-31T00:37:36.753790" elapsed="47.815233"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">admin</stat>
+<stat pass="5" fail="0" skip="0">auth</stat>
+<stat pass="2" fail="0" skip="0">critical</stat>
+<stat pass="2" fail="0" skip="0">high</stat>
+<stat pass="5" fail="0" skip="0">login</stat>
+<stat pass="2" fail="0" skip="0">negative</stat>
+<stat pass="1" fail="0" skip="0">positive</stat>
+<stat pass="1" fail="0" skip="0">validation</stat>
+</tag>
+<suite>
+<stat name="Login" id="s1" pass="5" fail="0" skip="0">Login</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

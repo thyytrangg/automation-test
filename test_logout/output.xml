@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.11.6 on win32)" generated="2026-02-04T13:00:43.212395" rpa="false" schemaversion="5">
+<suite id="s1" name="Test" source="C:\Users\chang\Downloads\test">
+<suite id="s1-s1" name="Test Logout" source="C:\Users\chang\Downloads\test\test_logout">
+<suite id="s1-s1-s1" name="Product1" source="C:\Users\chang\Downloads\test\test_logout\product1.robot">
+<test id="s1-s1-s1-t1" name="TC_PROD_14 - Cart Data - Thêm vào giỏ từ danh sách với variant mặc định" line="624">
+<kw name="Open Browser And Login" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-04T13:00:43.596680" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000/login'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-04T13:00:43.595468" elapsed="2.239240"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-02-04T13:00:45.835709" elapsed="0.112298"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${EMAIL_INPUT}</arg>
+<arg>15s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-04T13:00:45.949005" elapsed="0.014581"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-04T13:00:45.965656" level="INFO">Typing text 'demo@gmail.com' into text field 'xpath://input[@name="email" or @type="email" or contains(@placeholder,"Email")]'.</msg>
+<arg>${EMAIL_INPUT}</arg>
+<arg>${USER_EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-04T13:00:45.964660" elapsed="0.146550"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-02-04T13:00:46.112252" level="INFO">Typing password into text field 'xpath://input[@name="password" or @type="password" or contains(@placeholder,"Pass")]'.</msg>
+<msg time="2026-02-04T13:00:46.156337" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASS_INPUT}</arg>
+<arg>${USER_PASS}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-04T13:00:46.112252" elapsed="0.101926"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-04T13:00:46.215194" level="INFO">Clicking element 'xpath://button[@type="submit" and (contains(., "Login") or contains(., "Sign") or contains(., "LOGIN"))]'.</msg>
+<arg>${LOGIN_BTN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-04T13:00:46.214178" elapsed="0.247849"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-02-04T13:00:46.909766" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-360.png"&gt;&lt;img src="selenium-screenshot-360.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-02-04T13:00:46.910765" level="FAIL">Page should have contained element 'xpath:(//div[contains(@class,"MuiPaper-root") and .//h6[contains(@class,"MuiTypography-h6")]])[1]' but did not.</msg>
+<arg>${FIRST_CARD}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="FAIL" start="2026-02-04T13:00:46.464536" elapsed="0.460682">Page should have contained element 'xpath:(//div[contains(@class,"MuiPaper-root") and .//h6[contains(@class,"MuiTypography-h6")]])[1]' but did not.</status>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-02-04T13:00:47.947705" level="INFO">Current page contains element 'xpath:(//div[contains(@class,"MuiPaper-root") and .//h6[contains(@class,"MuiTypography-h6")]])[1]'.</msg>
+<arg>${FIRST_CARD}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-02-04T13:00:47.926090" elapsed="0.022636"/>
+</kw>
+<arg>20x</arg>
+<arg>1s</arg>
+<arg>Page Should Contain Element</arg>
+<arg>${FIRST_CARD}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-02-04T13:00:46.462532" elapsed="1.487193"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${FIRST_CARD_TITLE}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-04T13:00:47.949725" elapsed="0.038019"/>
+</kw>
+<status status="PASS" start="2026-02-04T13:00:43.594480" elapsed="4.393264"/>
+</kw>
+<kw name="Go To Product List">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-02-04T13:00:47.990418" level="INFO">Opening url 'http://localhost:3000'</msg>
+<arg>${BASE_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-02-04T13:00:47.990418" elapsed="0.157778"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-02-04T13:00:49.288361" level="INFO">Current page contains element 'xpath:(//div[contains(@class,"MuiPaper-root") and .//h6[contains(@class,"MuiTypography-h6")]])[1]'.</msg>
+<arg>${FIRST_CARD}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-02-04T13:00:48.151193" elapsed="1.138673"/>
+</kw>
+<arg>20x</arg>
+<arg>1s</arg>
+<arg>Page Should Contain Element</arg>
+<arg>${FIRST_CARD}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-02-04T13:00:48.149193" elapsed="1.140673"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${FIRST_CARD_TITLE}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-04T13:00:49.290872" elapsed="0.014994"/>
+</kw>
+<status status="PASS" start="2026-02-04T13:00:47.988847" elapsed="1.317019"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-02-04T13:00:49.308516" level="INFO">${btn1} = xpath:((//div[contains(@class,"MuiPaper-root") and .//h6[contains(@class,"MuiTypography-h6")]])[1]//button[.//p[normalize-space(.)="Add To Cart"] or normalize-space(.)="Add To Cart"])[1]</msg>
+<var>${btn1}</var>
+<arg>xpath:((${X_CARD_ALL})[1]//button[.//p[normalize-space(.)="Add To Cart"] or normalize-space(.)="Add To Cart"])[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-02-04T13:00:49.306858" elapsed="0.002249"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<msg time="2026-02-04T13:00:59.875966" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-361.png"&gt;&lt;img src="selenium-screenshot-361.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-02-04T13:00:59.877011" level="FAIL">Element 'xpath:((//div[contains(@class,"MuiPaper-root") and .//h6[contains(@class,"MuiTypography-h6")]])[1]//button[.//p[normalize-space(.)="Add To Cart"] or normalize-space(.)="Add To Cart"])[1]' did not appear in 10 seconds.</msg>
+<arg>${btn1}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="FAIL" start="2026-02-04T13:00:49.310122" elapsed="10.579514">Element 'xpath:((//div[contains(@class,"MuiPaper-root") and .//h6[contains(@class,"MuiTypography-h6")]])[1]//button[.//p[normalize-space(.)="Add To Cart"] or normalize-space(.)="Add To Cart"])[1]' did not appear in 10 seconds.</status>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${btn1}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-02-04T13:00:59.891379" elapsed="0.000000"/>
+</kw>
+<kw name="Verify Toast Contains">
+<arg>${TOAST_ADD_CART_TEXT}</arg>
+<status status="NOT RUN" start="2026-02-04T13:00:59.892390" elapsed="0.001073"/>
+</kw>
+<kw name="Open Cart From Header Or Go">
+<doc>Navigate to cart page (simplified to match Click Cart Icon Button)</doc>
+<status status="NOT RUN" start="2026-02-04T13:00:59.894814" elapsed="0.000000"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<arg>${CART_ITEM_ANY}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="NOT RUN" start="2026-02-04T13:00:59.895821" elapsed="0.000581"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-04T13:00:59.897516" elapsed="2.203233"/>
+</kw>
+<tag>cartdata</tag>
+<tag>list</tag>
+<tag>medium</tag>
+<tag>product</tag>
+<status status="FAIL" start="2026-02-04T13:00:43.583250" elapsed="18.518676">Element 'xpath:((//div[contains(@class,"MuiPaper-root") and .//h6[contains(@class,"MuiTypography-h6")]])[1]//button[.//p[normalize-space(.)="Add To Cart"] or normalize-space(.)="Add To Cart"])[1]' did not appear in 10 seconds.</status>
+</test>
+<status status="FAIL" start="2026-02-04T13:00:43.294262" elapsed="18.829544"/>
+</suite>
+<status status="FAIL" start="2026-02-04T13:00:43.287080" elapsed="18.846676"/>
+</suite>
+<status status="FAIL" start="2026-02-04T13:00:43.242209" elapsed="18.893701"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="1" skip="0">cartdata</stat>
+<stat pass="0" fail="1" skip="0">list</stat>
+<stat pass="0" fail="1" skip="0">medium</stat>
+<stat pass="0" fail="1" skip="0">product</stat>
+</tag>
+<suite>
+<stat name="Test" id="s1" pass="0" fail="1" skip="0">Test</stat>
+<stat name="Test Logout" id="s1-s1" pass="0" fail="1" skip="0">Test.Test Logout</stat>
+<stat name="Product1" id="s1-s1-s1" pass="0" fail="1" skip="0">Test.Test Logout.Product1</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-02-04T13:00:43.202372" level="WARN">Error in file 'C:\Users\chang\Downloads\test\test_logout\product1.robot' on line 139: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+<msg time="2026-02-04T13:00:43.202372" level="WARN">Error in file 'C:\Users\chang\Downloads\test\test_logout\product1.robot' on line 158: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+<msg time="2026-02-04T13:00:43.203428" level="WARN">Error in file 'C:\Users\chang\Downloads\test\test_logout\product1.robot' on line 187: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+<msg time="2026-02-04T13:00:43.204375" level="WARN">Error in file 'C:\Users\chang\Downloads\test\test_logout\product1.robot' on line 239: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+</errors>
+</robot>
